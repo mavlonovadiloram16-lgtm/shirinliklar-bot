@@ -16,6 +16,7 @@ class ProductStates(StatesGroup):
     description = State()
     price = State()
     photo = State()
+    edit_price = State()  # Admin mahsulot narxini tahrirlayotganda ishlatiladi.
 
 
 class BroadcastStates(StatesGroup):

@@ -20,7 +20,7 @@ O‘zbek tilidagi pishiriq va shirinliklar do‘koni uchun Telegram bot. Python,
 - `/admin` orqali admin paneliga kirish.
 - Pishiriq nomi, kategoriya, tavsif, narx va ixtiyoriy rasm bilan mahsulot qo‘shish.
 - Mahsulotni katalogdan yashirish yoki qayta sotuvga chiqarish.
-- Mahsulot narxini o‘zgartirish.
+- Mahsulot narxini o‘zgartirish (admin uchun alohida `edit_price` holati bilan).
 - Buyurtmalarni ko‘rish va holatini o‘zgartirish: qabul qilindi, tayyorlanmoqda, yetkazilmoqda, bajarildi yoki bekor qilindi.
 - Buyurtma holati o‘zgarganda mijozga xabar yuborish.
 - Mijozlar, mahsulotlar va buyurtmalar bo‘yicha sodda statistika.
@@ -35,7 +35,7 @@ O‘zbek tilidagi pishiriq va shirinliklar do‘koni uchun Telegram bot. Python,
 
 ## 2. Kompyuterda sinab ko‘rish
 
-Python 3.11 yoki undan yangiroq versiya tavsiya qilinadi.
+Lokal ishlatish uchun Python 3.11 yoki undan yangiroq versiya tavsiya qilinadi. Render muhiti uchun `.python-version` faylida Python 3.14.10 belgilangan; aiogram 3.25.0 ushbu versiyani qo‘llab-quvvatlaydi.
 
 ```bash
 python -m venv .venv
@@ -143,9 +143,11 @@ Render’ning odatiy fayl tizimi vaqtinchalik. Shu sababli loyiha `render.yaml` 
 ## Testlar
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements.txt -r requirements-dev.txt
 pytest -q
 ```
+
+`test_dispatcher_setup.py` Render logida chiqqan `ProductStates.edit_price` xatosi qayta paydo bo‘lmasligini ham tekshiradi.
 
 ## Fayllar
 
@@ -154,6 +156,6 @@ pytest -q
 - `bot_app.py` — Telegram buyruqlari, mijoz va admin amallari.
 - `database.py` — SQLite ma’lumotlar bazasi.
 - `keyboards.py` — Telegram tugmalari.
-- `states.py` — buyurtma va mahsulot qo‘shish bosqichlari.
+- `states.py` — buyurtma, mahsulot qo‘shish va narx tahrirlash bosqichlari.
 - `config.py` — muhit o‘zgaruvchilari.
 - `render.yaml` — Render Blueprint sozlamalari.
